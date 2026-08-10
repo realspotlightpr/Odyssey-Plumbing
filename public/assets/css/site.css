@@ -169,7 +169,7 @@ p{margin:0 0 1.1em}
 .hero-media img{width:100%;height:100%;object-fit:cover;opacity:.5}
 .hero::after{
   content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(105deg,rgba(12,15,20,.94) 22%,rgba(12,15,20,.72) 55%,rgba(12,15,20,.5) 100%);
+  background:linear-gradient(105deg,rgba(12,15,20,.96) 18%,rgba(12,15,20,.68) 52%,rgba(12,15,20,.28) 100%);
 }
 .hero-inner{width:var(--shell);margin-inline:auto;padding:clamp(4rem,11vw,8.5rem) 0 clamp(3.5rem,8vw,6rem)}
 .hero h1{max-width:16ch;margin-bottom:.35em;color:#fff}
@@ -878,7 +878,7 @@ p{margin:0 0 1.1em}
    poster photo is what shows — nothing breaks and nothing is blank.
    ========================================================================== */
 .hero-media video{
-  width:100%;height:100%;object-fit:cover;opacity:.5;
+  width:100%;height:100%;object-fit:cover;opacity:.82;
   position:absolute;inset:0;
 }
 .hero-media video[data-failed]{display:none}
