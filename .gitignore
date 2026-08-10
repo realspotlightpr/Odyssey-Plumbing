@@ -3,4 +3,7 @@ Thumbs.db
 *.bak
 *.html.bak
 node_modules/
+dist/
+.next/
+.wrangler/
 build/__pycache__/
