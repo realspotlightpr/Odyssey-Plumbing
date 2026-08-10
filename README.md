@@ -1,16 +1,16 @@
 # Odyssey Plumbing — website rebuild
 
-Static, six-page site. No build step, no framework. Open `index.html` in a browser and it runs.
+Static multi-page site packaged for ChatGPT Sites. The original website files are kept in `public/`; the small vinext/Cloudflare wrapper publishes them unchanged.
 
 ```
-index.html          Home
-gallery.html        Before/after sliders + filterable job photos
-residential.html    Residential services (11 sections)
-commercial.html     Commercial services (7 sections)
-products.html       Trusted brands by category
-about.html          Story, team, service area, contact
-assets/css/site.css
-assets/js/site.js
+public/index.html          Home
+public/gallery.html        Before/after sliders + filterable job photos
+public/residential.html    Residential services (11 sections)
+public/commercial.html     Commercial services (7 sections)
+public/products.html       Trusted brands by category
+public/about.html          Story, team, service area, contact
+public/assets/css/site.css
+public/assets/js/site.js
 localize-images.sh  Optional: pull the photos onto your own server
 ```
 
@@ -81,3 +81,40 @@ aspect ratio to `RATIOS` in `build/shared.py`, then run the build scripts.
 - Tested down to 375px wide. Sticky Book/Call bar appears below 900px.
 - The before/after sliders work with mouse, touch and keyboard (← → , Home/End).
 - Gallery photos open in a lightbox; arrow keys move between them, Esc closes.
+
+## Deploying
+
+The site is plain static files — `index.html` at the repo root, `assets/` beside it.
+No build step, no server code. That works on ChatGPT Sites, Netlify, Cloudflare Pages,
+GitHub Pages or any static host.
+
+Before go-live, set the domain in two places:
+
+- `build/parts.py` → `SITE` (drives canonical tags and the sitemap)
+- re-run the build scripts, or hand-edit `sitemap.xml` and the `<link rel="canonical">` tags
+
+`robots.txt` and `sitemap.xml` already point at `https://www.odyssey-plumbing.com`.
+
+### Pushing to GitHub
+
+This archive already contains a git repo with one commit and the remote set to
+`https://github.com/realspotlightpr/Odyssey-Plumbing.git`. From the unzipped folder:
+
+```bash
+git push -u origin main
+```
+
+### Rebuilding pages
+
+Content lives in `build/`. Edit, then regenerate:
+
+```bash
+cd build
+python3 build_home.py && python3 build_svc.py && python3 build_rest.py \
+  && python3 build_gallery.py && python3 build_areas.py && python3 build_blog.py \
+  && python3 build_sitemap.py
+```
+
+- `parts.py` — contacts, regions, service areas, header/footer, booking modal
+- `posts.py` — the ten articles
+- `shared.py` — before/after blocks, reviews, schema
