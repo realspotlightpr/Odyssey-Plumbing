@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+*.bak
+*.html.bak
+node_modules/
+build/__pycache__/
